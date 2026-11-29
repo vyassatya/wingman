@@ -65,10 +65,27 @@ var GATE_ENABLED = true;
 
   var slot = panel.querySelector(".gate-slot");
 
+  /* Hold the form's space and say what is happening until the Beehiiv iframe arrives, so the gate does not sit empty and then jump. */
+  var loading = document.createElement("p");
+  loading.className = "gate-loading";
+  loading.appendChild(document.createTextNode("Loading the form\u2026"));
+  slot.className += " gate-slot-loading";
+  slot.appendChild(loading);
+  function formArrived() {
+    if (loading.parentNode) { loading.parentNode.removeChild(loading); }
+    slot.className = (" " + slot.className + " ").replace(" gate-slot-loading ", " ").replace(/^\s+|\s+$/g, "");
+  }
+
   /* The embed moves into the gate; a placeholder keeps its original spot. */
   var spot = document.createComment("gate-embed");
   embed.parentNode.insertBefore(spot, embed);
   slot.appendChild(embed);
+  var watch = null;
+  if (embed.querySelector("iframe")) { formArrived(); }
+  else if (window.MutationObserver) {
+    watch = new MutationObserver(function () { if (embed.querySelector("iframe")) { watch.disconnect(); formArrived(); } });
+    watch.observe(embed, { childList: true, subtree: true });
+  }
 
   /* "Get the PDF" near the title scrolls to the gate while locked. */
   var jump = null;
@@ -87,6 +104,7 @@ var GATE_ENABLED = true;
     if (done) { return; }
     done = true;
     if (timer) { window.clearTimeout(timer); }
+    if (watch) { watch.disconnect(); }
     if (window.removeEventListener) { window.removeEventListener("message", onMessage, false); }
     for (var k = 0; k < rest.length; k++) {
       rest[k].className = (" " + rest[k].className + " ").replace(" gate-hidden ", " ").replace(/^\s+|\s+$/g, "");

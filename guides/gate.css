@@ -4,6 +4,8 @@
 .gate-panel h2 { margin: 0 0 0.5rem; font-size: 1.5rem; }
 .gate-panel > p { margin: 0 0 1.25rem; color: var(--mute); }
 .gate-slot { min-height: 3.5rem; }
+.gate-slot-loading { min-height: 12rem; }
+.gate-loading { margin: 0; color: var(--mute); font-size: 0.9rem; }
 .get-pdf .eyebrow .btn { text-transform: none; letter-spacing: normal; }
 .gate-pdf { margin: 1rem 0 0; }
 
