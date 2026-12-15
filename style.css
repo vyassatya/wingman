@@ -502,7 +502,7 @@ blockquote footer { font-size: 0.85rem; color: var(--mute); }
 
 /* Homepage hero: supporting line and idea link */
 
-.fold-copy .fold-support { max-width: 28rem; margin: 1rem auto 0; font-size: 0.95rem; color: var(--mute); }
+.fold-copy .fold-support { max-width: 40rem; margin: 1rem auto 0; font-size: 0.95rem; color: var(--mute); }
 .fold-copy .fold-idea { margin: 1rem 0 0; font-size: 0.9rem; }
 .fold-copy .fold-idea a { color: var(--mute); }
 
@@ -566,3 +566,8 @@ section.featured { padding: 3.5rem 0; border-top: 1px solid var(--ink); }
 
 .invest-page { padding-top: 2.5rem; }
 .invest-page h1 { margin-bottom: 1.5rem; }
+
+/* Investments intro line */
+.invest-page .invest-intro { max-width: 46rem; margin: 0 0 1.5rem; }
+.invest-page h1 + .invest-intro { margin-top: -0.5rem; }
+.page-head .page-intro { margin-top: 1rem; }
