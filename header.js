@@ -32,7 +32,9 @@
         '<nav class="topbar-nav" aria-label="Main">' +
           '<a href="' + base + 'index.html"' + cur("index") + '>Home</a>' +
           '<a href="' + base + 'guides.html"' + cur("guides") + '>Free Resources</a>' +
+          /* Paid consulting is off the public site. To bring it back, uncomment this line:
           '<a href="' + base + 'work.html#talk">Talk to Me</a>' +
+          */
           '<a href="' + base + 'about.html"' + cur("about") + '>About</a>' +
           '<a href="' + base + 'careers.html"' + cur("careers") + '>Careers</a>' +
           '<a href="' + base + 'investments.html"' + cur("investments") + '>My investments</a>' +

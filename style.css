@@ -361,7 +361,7 @@ blockquote footer { font-size: 0.85rem; color: var(--mute); }
 
 .fold .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 5rem; align-items: stretch; padding-top: 4rem; }
 .fold-copy { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding: 0 0 0.6rem; text-align: center; }
-.fold-copy h1 { margin: 0 auto; max-width: 22ch; font-size: clamp(2.3rem, 4.8vw, 4.1rem); line-height: 1.04; letter-spacing: 0.005em; text-transform: uppercase; }
+.fold-copy h1 { margin: 0 auto; max-width: 30ch; font-size: clamp(1.7rem, 3.1vw, 2.7rem); line-height: 1.12; letter-spacing: 0.005em; text-transform: uppercase; }
 .fold-copy .sub { max-width: 32rem; margin: 1.5rem auto 0; }
 .fold-copy > p:nth-of-type(2) { margin: 2rem 0 0; }
 .fold-photo { display: block; grid-column: 2; grid-row: 1; align-self: end; }
